@@ -1,0 +1,156 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+import { site } from '../data/site';
+
+const cases = (await getCollection('cases')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+---
+
+<Layout>
+  <main class="container">
+
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <span class="hero-identity">{site.hero.identity}</span>
+      <h1 class="hero-tagline">{site.hero.tagline}</h1>
+      <p class="hero-subtitle">{site.hero.subtitle}</p>
+    </section>
+
+    <!-- 服务清单 -->
+    <section id="services">
+      <h2 class="section-title">能做什么</h2>
+      <p class="section-subtitle">对号入座，看你要的活在不在行</p>
+      {site.services.map((group) => (
+        <div class="service-group">
+          <h3 class="service-group-title">{group.category}</h3>
+          <div class="service-list">
+            {group.items.map((item) => (
+              <div class="service-card">
+                <div class="service-name">{item.name}</div>
+                <div class="service-desc">{item.desc}</div>
+                <div class="service-meta">
+                  <span>{item.audience}</span>
+                  <span>{item.deliverable}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </section>
+
+    <!-- 代表性作品 -->
+    <section id="cases">
+      <h2 class="section-title">做过什么</h2>
+      <p class="section-subtitle">用事实证明，比自我介绍管用</p>
+      <div class="case-list">
+        {cases.map(async (entry) => {
+          const { Content, headings } = await entry.render();
+          const screenshotPath = entry.data.hasScreenshot
+            ? `/cases/${entry.slug}.png`
+            : null;
+          const screenshotExists = entry.data.hasScreenshot;
+          return (
+            <article class="case-card">
+              <div class="case-header">
+                <h3 class="case-title">{entry.data.title}</h3>
+                <div class="case-tags">
+                  {entry.data.tags.map((tag) => (
+                    <span class="case-tag">{tag}</span>
+                  ))}
+                </div>
+              </div>
+              {screenshotExists && (
+                <img
+                  class="case-screenshot"
+                  src={screenshotPath}
+                  alt={entry.data.title}
+                  loading="lazy"
+                />
+              )}
+              <div class="case-body">
+                <Content />
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+
+    <!-- 能力说明 -->
+    <section id="capabilities">
+      <h2 class="section-title">怎么保证做得成</h2>
+      <p class="section-subtitle">技术栈、文档能力、合作方式</p>
+
+      <div class="cap-block">
+        <div class="cap-block-title">技术栈</div>
+        <div class="tag-row">
+          {site.capabilities.techStack.map((t) => (
+            <span class="tag-pill">{t}</span>
+          ))}
+        </div>
+      </div>
+
+      <div class="cap-block">
+        <div class="cap-block-title">文档能力</div>
+        <div class="tag-row">
+          {site.capabilities.docSkills.map((t) => (
+            <span class="tag-pill">{t}</span>
+          ))}
+        </div>
+      </div>
+
+      <div class="cap-block">
+        <div class="cap-block-title">合作方式</div>
+        <div class="workflow-steps">
+          {site.capabilities.workflow.map((step, i) => (
+            <div class="workflow-step">
+              <div class="workflow-step-num">STEP {i + 1}</div>
+              <div class="workflow-step-name">{step.step}</div>
+              <div class="workflow-step-detail">{step.detail}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 联系方式 -->
+    <section id="contact">
+      <h2 class="section-title">聊聊</h2>
+      <p class="section-subtitle">不确定能不能接？聊一下再说，不收费</p>
+      <div class="contact-card">
+        <p class="contact-primary">{site.contact.primary}</p>
+        <div class="contact-qr">
+          <img src="/wechat-qr.JPG" alt="微信二维码" />
+        </div>
+        <p class="contact-extra">{site.contact.extra}</p>
+
+        <form class="contact-form" action={site.contact.formSpreeEndpoint} method="POST">
+          <h3>或者直接留个需求</h3>
+          <div class="form-group">
+            <label for="name">怎么称呼</label>
+            <input type="text" id="name" name="name" required />
+          </div>
+          <div class="form-group">
+            <label for="contact">联系方式</label>
+            <input type="text" id="contact" name="contact" placeholder="微信 / 邮箱 / 电话" required />
+          </div>
+          <div class="form-group">
+            <label for="need">想做什么</label>
+            <textarea id="need" name="need" placeholder="简单说下需求、预算、期望周期" required></textarea>
+          </div>
+          <button type="submit" class="form-submit">发送</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>{site.footer.name} · {site.footer.note}</p>
+    </div>
+  </footer>
+</Layout>

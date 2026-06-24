@@ -1,0 +1,23 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = '独立全栈开发者 · AI 应用开发与技术文档外包', description = '专注 AI 应用开发与技术文档，帮有想法的团队和个人把需求变成能用的软件、把技术讲清楚。' } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content={description} />
+  <title>{title}</title>
+</head>
+<body>
+  <slot />
+</body>
+</html>
