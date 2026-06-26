@@ -88,7 +88,7 @@ export const site = {
     primary: '微信扫码加我，聊一下再说',
     wechatQrHint: '扫码加微信',
     extra: '也可通过闲鱼担保交易',
-    formSpreeEndpoint: 'https://formspree.io/f/mpqgqlbe', // 部署后替换
+    formSpreeEndpoint: 'https://formspree.io/f/mpqgglbe',
   },
 
   // 页脚
