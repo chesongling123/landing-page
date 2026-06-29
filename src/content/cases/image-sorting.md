@@ -3,7 +3,7 @@ title: 基于大模型的本地图像分拣软件
 order: 1
 tags: ["大模型", "图像处理", "Python"]
 summary: 用大模型在本地实现图像自动分类分拣，独立开发，有实际产品形态。
-hasScreenshot: true
+hasScreenshot: false
 ---
 
 ## 我做了什么
@@ -22,4 +22,4 @@ Python · 大模型推理 · 图像处理
 
 ## 说明
 
-这是最适合展示的案例，有实际产品感。截图待补充（老板提供后放到 `public/cases/image-sorting.png` 即可自动显示）。
+这是最适合展示的案例，有实际产品感。截图待补充（老板提供后放到 `public/cases/image-sorting.png`，并把本文档顶部的 `hasScreenshot` 改为 `true` 即可自动显示）。
